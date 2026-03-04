@@ -1,0 +1,4 @@
+ba0f48380ed0ef5aaef0cd6b4a50964630a9c32dc1beb01ab54b922094535875  api-drift-check_0.0.0-SNAPSHOT-none_darwin_amd64.tar.gz
+69bc49d49ad2f4e3f1ecae9bf3081e9a2b798e2eb4c9206452fa99fc93695fc6  api-drift-check_0.0.0-SNAPSHOT-none_darwin_arm64.tar.gz
+5c9a86543099e40721678873b2bdd2cb0f869302fa702ab06cebdf841e230adc  api-drift-check_0.0.0-SNAPSHOT-none_linux_amd64.tar.gz
+56ed617e4a57181a6cbdbe00e8d6d9fa676e16e2d35e43b69412fa36577b58e5  api-drift-check_0.0.0-SNAPSHOT-none_linux_arm64.tar.gz

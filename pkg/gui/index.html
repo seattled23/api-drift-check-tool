@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>api-drift-check — GUI</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;margin:24px}
+    label{display:block;margin-top:12px}
+    textarea{width:100%;height:240px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .result{white-space:pre-wrap;background:#f6f8fa;padding:12px;border-radius:6px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <h1>api-drift-check — Quick GUI</h1>
+  <p>Upload two OpenAPI v3 spec files or provide URLs, then click <b>Diff</b>.</p>
+
+  <form id="form">
+    <div class="row">
+      <div class="col">
+        <h3>Old spec</h3>
+        <input type="file" name="oldSpecFile" accept=".yaml,.yml,.json" />
+        <div style="margin-top:8px">or URL: <input type="url" name="oldSpecURL" placeholder="https://example.com/old.yaml" style="width:80%"/></div>
+      </div>
+      <div class="col">
+        <h3>New spec</h3>
+        <input type="file" name="newSpecFile" accept=".yaml,.yml,.json" />
+        <div style="margin-top:8px">or URL: <input type="url" name="newSpecURL" placeholder="https://example.com/new.yaml" style="width:80%"/></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button type="submit">Diff</button>
+    </div>
+  </form>
+
+  <h3>Result</h3>
+  <div id="result" class="result">No result yet</div>
+
+  <script>
+    const form = document.getElementById('form');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      result.textContent = 'Running...';
+      const data = new FormData(form);
+      try {
+        const resp = await fetch('/diff', { method: 'POST', body: data });
+        if (!resp.ok) {
+          const txt = await resp.text();
+          result.textContent = 'Error: ' + resp.status + '\n' + txt;
+          return;
+        }
+        const body = await resp.json();
+        result.textContent = JSON.stringify(body, null, 2);
+      } catch (err) {
+        result.textContent = 'Fetch error: ' + err;
+      }
+    });
+  </script>
+</body>
+</html>
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>api-drift-check GUI</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; padding: 24px; }
+      label { display:block; margin-top:12px }
+      pre { background:#f6f8fa; padding:12px; border-radius:6px; max-height:400px; overflow:auto }
+    </style>
+  </head>
+  <body>
+    <h1>api-drift-check (GUI)</h1>
+    <p>Upload two OpenAPI spec files or provide public URLs, then click Compare.</p>
+
+    <form id="form">
+      <label>Old spec file: <input type="file" name="oldSpecFile"></label>
+      <label>New spec file: <input type="file" name="newSpecFile"></label>
+      <p>Or provide URLs:</p>
+      <label>Old spec URL: <input type="url" name="oldSpecURL" style="width:70%"></label>
+      <label>New spec URL: <input type="url" name="newSpecURL" style="width:70%"></label>
+      <button type="submit">Compare</button>
+    </form>
+
+    <h2>Result</h2>
+    <pre id="out">No results yet.</pre>
+
+    <script>
+      const f = document.getElementById('form');
+      const out = document.getElementById('out');
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(f);
+        out.textContent = 'Running...';
+        try {
+          const res = await fetch('/diff', { method: 'POST', body: data });
+          if (!res.ok) {
+            out.textContent = await res.text();
+            return;
+          }
+          const j = await res.json();
+          out.textContent = JSON.stringify(j, null, 2);
+        } catch (err) {
+          out.textContent = String(err);
+        }
+      });
+    </script>
+  </body>
+</html>
