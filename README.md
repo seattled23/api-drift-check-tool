@@ -23,9 +23,6 @@ api-drift-check examples/spec-old.yaml examples/spec-new.yaml
 
 # Get machine-readable JSON
 api-drift-check --format=json old.yaml new.yaml
-
-# Watch your API crumble in real-time 🏙️
-api-drift-check --tui old.yaml new.yaml
 ```
 
 **Exit Codes**:
@@ -110,20 +107,6 @@ Summary: Found 3 changes
   }
 }
 ```
-
-#### 3. **Interactive TUI** (`--tui`) 🎮
-
-A **real-time city destruction simulator** that visualizes API health:
-
-- **Safe changes**: Buildings thrive, lights turn on, city grows 🌆
-- **Breaking changes**: Buildings crack, shatter, burn, collapse 🔥
-- **Live seismograph**: Measures "API earthquake" intensity
-- **Day/night cycle**: Sky turns red when things go critical
-
-**Controls**:
-- `q` or `Ctrl+C` → Quit
-- `Tab` / `Enter` → Toggle between City View and List View
-- `d` → *(Try it yourself)* 😏
 
 ---
 
@@ -277,7 +260,6 @@ Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Windows binary testing (we only test on macOS + Linux)
 - More example specs (especially edge cases)
 - Performance benchmarks (10,000+ endpoint specs)
-- TUI improvements (make the destruction even more epic)
 
 ---
 
@@ -293,7 +275,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 - Built with [kin-openapi](https://github.com/getkin/kin-openapi) (OpenAPI parser)
 - CLI framework: [Cobra](https://github.com/spf13/cobra)
-- TUI magic: [Bubble Tea](https://github.com/charmbracelet/bubbletea)
 - Inspired by: Every production incident caused by undetected API drift
 
 ---
@@ -337,7 +318,6 @@ Both are great! Choose based on your stack.
 - [ ] Configurable severity rules (YAML config)
 - [ ] Custom breaking change rules (plugins)
 - [ ] Performance benchmarks dashboard
-- [ ] More easter eggs 👀
 
 ---
 

@@ -7,7 +7,6 @@ import (
 	"api-drift-check/pkg/differ"
 	"api-drift-check/pkg/loader"
 	"api-drift-check/pkg/reporter"
-	"api-drift-check/pkg/tui"
 
 	"github.com/spf13/cobra"
 )
@@ -21,7 +20,6 @@ var rootCmd = &cobra.Command{
 		new := args[1]
 
 		format, _ := cmd.Flags().GetString("format")
-		useTUI, _ := cmd.Flags().GetBool("tui")
 
 		oldSpec, err := loader.LoadSpec(old)
 		if err != nil {
@@ -33,16 +31,6 @@ var rootCmd = &cobra.Command{
 		}
 
 		report := differ.Compare(oldSpec, newSpec)
-
-		if useTUI {
-			if err := tui.RenderTUI(report); err != nil {
-				return err
-			}
-			// TUI doesn't use exit codes for breaking changes usually,
-			// but we can preserve the logic if needed.
-			// For now, let's exit cleanly.
-			return nil
-		}
 
 		var breaking int
 		switch format {
@@ -70,7 +58,6 @@ var (
 
 func init() {
 	rootCmd.Flags().StringP("format", "f", "text", "output format: text|json")
-	rootCmd.Flags().BoolP("tui", "i", false, "enable interactive TUI mode")
 	rootCmd.AddCommand(versionCmd)
 }
 
